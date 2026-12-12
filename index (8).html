@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sorting Algorithm Visualizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Sorting Algorithm Visualizer</h1>
+    <p>Watch how classic sorting algorithms work, step by step.</p>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <label>Algorithm
+        <select id="algorithm">
+          <option value="bubble">Bubble Sort</option>
+          <option value="selection">Selection Sort</option>
+          <option value="insertion">Insertion Sort</option>
+          <option value="merge">Merge Sort</option>
+          <option value="quick">Quick Sort</option>
+        </select>
+      </label>
+      <label>Array size
+        <input type="range" id="size" min="10" max="100" value="40">
+      </label>
+      <label>Speed
+        <input type="range" id="speed" min="1" max="100" value="70">
+      </label>
+      <button id="newArray" type="button">New Array</button>
+      <button id="sort" type="button" class="primary">Sort</button>
+      <button id="stop" type="button" disabled>Stop</button>
+    </section>
+
+    <section class="panel stats">
+      <div class="stat"><span id="comparisons">0</span><small>Comparisons</small></div>
+      <div class="stat"><span id="writes">0</span><small>Array writes</small></div>
+      <div class="stat"><span id="best">-</span><small>Best case</small></div>
+      <div class="stat"><span id="average">-</span><small>Average case</small></div>
+      <div class="stat"><span id="worst">-</span><small>Worst case</small></div>
+      <div class="stat"><span id="space">-</span><small>Extra space</small></div>
+    </section>
+
+    <div id="bars" aria-label="Array visualised as vertical bars"></div>
+
+    <div class="legend">
+      <span><i class="dot" style="background:var(--bar)"></i>Unsorted</span>
+      <span><i class="dot" style="background:var(--compare)"></i>Comparing</span>
+      <span><i class="dot" style="background:var(--swap)"></i>Swapping / writing</span>
+      <span><i class="dot" style="background:var(--sorted)"></i>Sorted</span>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

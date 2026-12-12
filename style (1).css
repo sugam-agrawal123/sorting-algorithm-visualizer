@@ -1,0 +1,58 @@
+/* ---------- Theme colours ---------- */
+:root {
+  --bg: #f6f7f9; --card: #ffffff; --text: #1d2129; --muted: #5d6672;
+  --border: #dfe3e8; --accent: #2f6fed;
+  --bar: #7aa2f7; --compare: #f5a623; --swap: #e5484d; --sorted: #2fb36d;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115; --card: #171a21; --text: #eceef2; --muted: #9aa1ad;
+    --border: #272b35; --accent: #6b9bff; --bar: #4a6fb8;
+  }
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+header { text-align: center; padding: 28px 16px 8px; }
+h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 4vw, 2.2rem); }
+header p { margin: 0; color: var(--muted); }
+main { max-width: 1000px; margin: 0 auto; padding: 16px; }
+
+/* ---------- Panels and controls ---------- */
+.panel {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px; margin-bottom: 16px;
+}
+.controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: var(--muted); }
+select, button {
+  font: inherit; padding: 8px 12px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--card); color: var(--text);
+}
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button:disabled, select:disabled, input:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ---------- Stats ---------- */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; text-align: center; }
+.stat span { display: block; font-size: 1.3rem; font-weight: 700; }
+.stat small { color: var(--muted); }
+
+/* ---------- The bars ---------- */
+#bars {
+  display: flex; align-items: flex-end; gap: 2px; height: 360px; padding: 12px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+}
+.bar { flex: 1; background: var(--bar); border-radius: 3px 3px 0 0; transition: background .1s; }
+.bar.compare { background: var(--compare); }
+.bar.swap { background: var(--swap); }
+.bar.sorted { background: var(--sorted); }   /* defined last so it wins */
+
+/* ---------- Legend ---------- */
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 12px; font-size: .85rem; color: var(--muted); }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+@media (max-width: 600px) { #bars { height: 260px; } }
